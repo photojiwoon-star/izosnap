@@ -1,9 +1,9 @@
+
 "use client"
 
 import { useState } from "react"
 
 export default function BookingPage() {
- const [selectedPresets, setSelectedPresets] = useState<number[]>([])
  const [isLoading, setIsLoading] = useState(false)
 
  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -13,9 +13,6 @@ export default function BookingPage() {
    setIsLoading(true)
 
    const formData = new FormData(e.currentTarget)
-
-   // 프리셋 배열 추가
-   formData.append("presets", selectedPresets.join(", "))
 
    const response = await fetch("/api/send", {
      method: "POST",
@@ -29,26 +26,6 @@ export default function BookingPage() {
    }
 
    setIsLoading(false)
- }
-
- const presets = [
-   { id: 1, src: "/presets/preset1.jpg", name: "골든아워", desc: "부드럽게 번지는 노을빛" },
-   { id: 2, src: "/presets/preset2.jpg", name: "핑크 빈티지", desc: "은은한 색감의 빈티지" },
-   { id: 3, src: "/presets/preset3.jpg", name: "햇빛 자연광", desc: "자연광 하나로 만드는 사진" },
-   { id: 4, src: "/presets/preset4.jpg", name: "매트", desc: "그림같은 차분함" },
-   { id: 5, src: "/presets/preset5.jpg", name: "내추럴", desc: "왜곡 없이 자연 그대로의 색감" },
-   { id: 6, src: "/presets/preset6.jpg", name: "소프트 미스트", desc: "몽환적인 빛" },
-   { id: 7, src: "/presets/preset7.jpg", name: "딥톤", desc: "짙은 색감으로 인물을 강조" },
-   { id: 8, src: "/presets/preset8.jpg", name: "클린", desc: "깔끔한 기본 보정" },
- ]
-
- const togglePreset = (id: number) => {
-   if (selectedPresets.includes(id)) {
-     setSelectedPresets(selectedPresets.filter((p) => p !== id))
-   } else {
-     if (selectedPresets.length >= 3) return
-     setSelectedPresets([...selectedPresets, id])
-   }
  }
 
  return (
@@ -69,21 +46,21 @@ export default function BookingPage() {
          </div>
 
          <div>
-           <label className="block font-semibold mb-2">원하는 촬영 장소</label>
+           <label className="block font-semibold mb-2">전화번호</label>
            <input name="location" className="w-full border p-3 rounded" />
 
            <p className="text-xs text-gray-400 text-center mt-1">
-             개방된 장소만 가능합니다. (Ex. 대학 캠퍼스, 국립중앙박물관, 경복궁 등)
+
            </p>
          </div>
 
          <div>
-           <label className="block font-semibold mb-2">전화번호</label>
+           <label className="block font-semibold mb-2">대학교</label>
            <input name="phone" className="w-full border p-3 rounded" />
          </div>
 
          <div>
-           <label className="block font-semibold mb-2">사진 받을 Email</label>
+           <label className="block font-semibold mb-2">사진 받을 이메일</label>
            <input name="email" className="w-full border p-3 rounded" />
          </div>
 
@@ -145,52 +122,9 @@ export default function BookingPage() {
 
          <div>
            <label className="block font-semibold mb-2">
-             보정 방향 / 콤플렉스
+             원하는 보정
            </label>
            <textarea name="correction" className="w-full border p-3 rounded" />
-         </div>
-
-         {/* 🔥 여기만 바뀐 부분 */}
-         <div className="space-y-4">
-           <label className="block font-semibold">
-             프리셋 선택 (최대 3개)
-           </label>
-
-           <div className="grid grid-cols-2 gap-6">
-             {presets.map((preset) => {
-               const isSelected = selectedPresets.includes(preset.id)
-
-               return (
-                 <div
-                   key={preset.id}
-                   onClick={() => togglePreset(preset.id)}
-                   className="cursor-pointer"
-                 >
-                   <div
-                     className={`rounded-xl overflow-hidden transition ${
-                       isSelected
-                         ? "border-4 border-black"
-                         : "border border-gray-300"
-                     }`}
-                   >
-                     <img
-                       src={preset.src}
-                       alt=""
-                       className="w-full aspect-square object-cover"
-                     />
-                   </div>
-
-                   <p className="mt-2 text-sm font-medium">
-                     {preset.name}
-                   </p>
-
-                   <p className="text-xs text-gray-400 leading-tight">
-                     {preset.desc}
-                   </p>
-                 </div>
-               )
-             })}
-           </div>
          </div>
 
          <button
@@ -206,7 +140,7 @@ export default function BookingPage() {
          </button>
 
          <p className="text-xs text-gray-400 text-center mt-0">
-           예약 신청하시면 작가가 검토 후 카톡 또는 DM으로 개별 연락 드립니다.
+           예약 신청하시면 작가가 검토 후 일정 확정을 위해 카톡 또는 DM으로 개별 연락 드립니다.
          </p>
 
        </form>
