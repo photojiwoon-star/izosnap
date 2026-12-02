@@ -17,7 +17,7 @@ export default function Home() {
         className="text-4xl md:text-7xl font-normal mb-12 md:mb-20 tracking-[0.05em] text-center"
         style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
       >
-        Isolde Photo
+        Izolde Photo
       </h1>
 
       {/* 2x2 그리드 */}
