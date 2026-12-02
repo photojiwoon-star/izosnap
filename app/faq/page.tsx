@@ -20,14 +20,14 @@ export default function FAQPage() {
       english: "LOCATION",
       title: "촬영 장소",
       description:
-        "마음에 드는 촬영 장소를 미리 정해 오시는 것을 권장합니다.\n별도로 정하지 않으신 경우 작가가 선정합니다.",
+        "사진 찍을 캠퍼스 경로를 미리 정해 오시는 것을 권장합니다.\n별도로 정하지 않으신 경우 작가가 선정합니다.",
     },
     {
       number: "04",
       english: "CANCELLATION & REFUND",
       title: "취소 및 환불",
       description:
-        "일반 환불은 촬영일 2주 전까지 요청해 주세요.\n당일 변심 및 결과물에 대한 단순 불만족을 사유로 한 환불은 불가합니다.",
+        "일반 환불은 촬영일 2주 전까지 요청해 주세요.\n당일 변심 및 단순 불만족을 사유로 한 환불은 절대 불가합니다.",
     },
     {
       number: "05",
@@ -41,7 +41,7 @@ export default function FAQPage() {
       english: "RETOUCHING",
       title: "사진 보정",
       description:
-        "사진 본연의 자연스러운 아름다움을 위해 과도한 보정은 진행하지 않습니다.",
+        "과도한 보정은 진행하지 않습니다.",
     },
     {
       number: "07",
@@ -82,14 +82,14 @@ export default function FAQPage() {
       number: "04",
       title: "사진 전달 (프리셋 적용본)",
       description:
-        "프리셋(색감·분위기·필터)이 적용된 사진 약 500장을 전달합니다.",
+        "프리셋(색감·분위기·필터)이 적용된 사진 약 600장을 전달합니다.",
       period: "촬영 후 3일 이내",
     },
     {
       number: "05",
       title: "후보정 사진 셀렉",
       description:
-        "전달받은 500장 중 후보정할 사진 7장을 선택합니다.",
+        "전달받은 600장 중 후보정할 사진 7장을 선택합니다.",
       period: "원본 전달 후 2주 이내",
     },
     {
